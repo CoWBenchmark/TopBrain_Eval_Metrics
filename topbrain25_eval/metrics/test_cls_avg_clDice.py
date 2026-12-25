@@ -5,6 +5,7 @@ run the tests with pytest
 from pathlib import Path
 
 import numpy as np
+import SimpleITK as sitk
 from cls_avg_clDice import cl_score, clDice, clDice_all_classes, clDice_single_label
 from skimage.morphology import skeletonize, skeletonize_3d
 from topbrain25_eval.utils.utils_mask import (
@@ -318,32 +319,21 @@ def test_clDice_Fig51():
 
 
 #### multiclass for each of the 2D slice
-# NOTE: deprecated in v2
-# def test_clDice_all_classes():
-#     """
-#     1st slice is shape_6x3_2D_clDice_elong gt vs pred (label-40)
-#     2nd slice is shape_5x5_2D_clDice_Tshaped gt vs pred (label-39)
-#     3rd slice is shape_6x3_2D_clDice_Fig51 gt vs pred1 (label-38)
-#     """
-#     gt_img = sitk.ReadImage(TESTDIR_3D / "shape_5x6x4_multiclass_clDice_gt.nii.gz")
-#     pred_img = sitk.ReadImage(TESTDIR_3D / "shape_5x6x4_multiclass_clDice_pred1.nii.gz")
+def test_clDice_all_classes():
+    """
+    1st slice is shape_6x3_2D_clDice_elong gt vs pred (label-40)
+    2nd slice is shape_5x5_2D_clDice_Tshaped gt vs pred (label-39)
+    3rd slice is shape_6x3_2D_clDice_Fig51 gt vs pred1 (label-38)
+    """
+    gt_img = sitk.ReadImage(TESTDIR_3D / "shape_5x6x4_multiclass_clDice_gt.nii.gz")
+    pred_img = sitk.ReadImage(TESTDIR_3D / "shape_5x6x4_multiclass_clDice_pred1.nii.gz")
 
-#     # CT labels 38-40
-#     clDice_dict_CT = clDice_all_classes(track=TRACK.CT, gt=gt_img, pred=pred_img)
-#     assert clDice_dict_CT == {
-#         "38": {"label": "R-BVR", "clDice": 0.8571428571428571},
-#         "39": {"label": "L-BVR", "clDice": ((3 / 2) / (7 / 4))},
-#         "40": {"label": "SSS", "clDice": 1.0},
-#         "ClsAvgclDice": {"label": "ClsAvgclDice", "clDice": 0.9047619047619048},
-#         "MergedBin": {"label": "MergedBin", "clDice": 0.8333333333333333},
-#     }
-
-#     # MR labels 38-40
-#     clDice_dict_MR = clDice_all_classes(track=TRACK.MR, gt=gt_img, pred=pred_img)
-#     assert clDice_dict_MR == {
-#         "38": {"label": "L-STA", "clDice": 0.8571428571428571},
-#         "39": {"label": "R-MaxA", "clDice": ((3 / 2) / (7 / 4))},
-#         "40": {"label": "L-MaxA", "clDice": 1.0},
-#         "ClsAvgclDice": {"label": "ClsAvgclDice", "clDice": 0.9047619047619048},
-#         "MergedBin": {"label": "MergedBin", "clDice": 0.8333333333333333},
-#     }
+    # labels 38-40
+    clDice_dict = clDice_all_classes(gt=gt_img, pred=pred_img)
+    assert clDice_dict == {
+        "38": {"label": "StS", "clDice": 0.8571428571428571},
+        "39": {"label": "R-ICV", "clDice": ((3 / 2) / (7 / 4))},
+        "40": {"label": "L-ICV", "clDice": 1.0},
+        "ClsAvgclDice": {"label": "ClsAvgclDice", "clDice": 0.9047619047619048},
+        "MergedBin": {"label": "MergedBin", "clDice": 0.8333333333333333},
+    }

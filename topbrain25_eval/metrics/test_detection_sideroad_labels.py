@@ -301,6 +301,12 @@ def test_detection_sideroad_labels_Fig50_small_multiclass():
         "32": {"label": "L-AChA", "Detection": "TN"},
         "33": {"label": "R-OA", "Detection": "TN"},
         "34": {"label": "L-OA", "Detection": "TN"},
+        "39": {"label": "R-ICV", "Detection": "TN"},
+        "40": {"label": "L-ICV", "Detection": "TN"},
+        "41": {"label": "R-BVR", "Detection": "TN"},
+        "42": {"label": "L-BVR", "Detection": "TN"},
+        "55": {"label": "R-MMA", "Detection": "TN"},
+        "56": {"label": "L-MMA", "Detection": "TN"},
     }
 
     detection_dict = detection_sideroad_labels(gt=gt_img, pred=pred_img)
@@ -343,6 +349,12 @@ def test_detection_sideroad_labels_ThresholdIoU():
         "32": {"label": "L-AChA", "Detection": "TN"},
         "33": {"label": "R-OA", "Detection": "TN"},
         "34": {"label": "L-OA", "Detection": "TN"},
+        "39": {"label": "R-ICV", "Detection": "TN"},
+        "40": {"label": "L-ICV", "Detection": "TN"},
+        "41": {"label": "R-BVR", "Detection": "TN"},
+        "42": {"label": "L-BVR", "Detection": "TN"},
+        "55": {"label": "R-MMA", "Detection": "TN"},
+        "56": {"label": "L-MMA", "Detection": "TN"},
     }
 
     detection_dict = detection_sideroad_labels(gt=gt_img, pred=pred_img)
@@ -368,11 +380,11 @@ def test_detection_sideroad_labels_ThresholdIoU_CT():
 
     assert detection_dict == {
         # label-39 IoU = 0.25 -> TP
-        # "39": {"label": "L-BVR", "Detection": "TP"},
+        "39": {"label": "R-ICV", "Detection": "TP"},
         # label-38 IoU < 0.25 -> FN
-        # "38": {"label": "R-BVR", "Detection": "FN"},
+        # NEW TB56 label-38 no longer a sideroad
         # label-37 IoU > 0.25 -> TP
-        # "37": {"label": "ICVs", "Detection": "TP"},
+        # NEW TB56 label-37 no longer a sideroad
         # label-34 GT missing, pred not -> FP
         "34": {"label": "L-OA", "Detection": "FP"},
         # remaining all TN
@@ -390,6 +402,12 @@ def test_detection_sideroad_labels_ThresholdIoU_CT():
         "31": {"label": "R-AChA", "Detection": "TN"},
         "32": {"label": "L-AChA", "Detection": "TN"},
         "33": {"label": "R-OA", "Detection": "TN"},
+        # # rest of sideroads
+        "40": {"label": "L-ICV", "Detection": "TN"},
+        "41": {"label": "R-BVR", "Detection": "TN"},
+        "42": {"label": "L-BVR", "Detection": "TN"},
+        "55": {"label": "R-MMA", "Detection": "TN"},
+        "56": {"label": "L-MMA", "Detection": "TN"},
     }
 
 
@@ -411,9 +429,9 @@ def test_detection_sideroad_labels_ThresholdIoU_MR():
 
     assert detection_dict == {
         # label-42 IoU = 0.25 -> TP
-        # "42": {"label": "L-MMA", "Detection": "TP"},
+        "42": {"label": "L-BVR", "Detection": "TP"},
         # label-41 IoU < 0.25 -> FN
-        # "41": {"label": "R-MMA", "Detection": "FN"},
+        "41": {"label": "R-BVR", "Detection": "FN"},
         # label-34 IoU > 0.25 -> TP
         "34": {"label": "L-OA", "Detection": "TP"},
         # label-33 GT missing, pred not -> FP
@@ -432,4 +450,9 @@ def test_detection_sideroad_labels_ThresholdIoU_MR():
         "30": {"label": "L-PICA", "Detection": "TN"},
         "31": {"label": "R-AChA", "Detection": "TN"},
         "32": {"label": "L-AChA", "Detection": "TN"},
+        # rest of sideroads
+        "39": {"label": "R-ICV", "Detection": "TN"},
+        "40": {"label": "L-ICV", "Detection": "TN"},
+        "55": {"label": "R-MMA", "Detection": "TN"},
+        "56": {"label": "L-MMA", "Detection": "TN"},
     }

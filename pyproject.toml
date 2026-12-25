@@ -32,3 +32,5 @@ packages = [
     "topbrain25_eval.metrics",
     "topbrain25_eval.utils"
 ]
+[tool.setuptools.package-data]
+"*" = ["*.json"]

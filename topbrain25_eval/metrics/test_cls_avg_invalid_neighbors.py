@@ -13,6 +13,7 @@ from cls_avg_invalid_neighbors import (
     invalid_neighbors_single_label,
     script_dir,
 )
+from topbrain25_eval.constants import GT_NEIGHBOR_JSON_FILENAME
 from topbrain25_eval.utils.utils_nii_mha_sitk import load_image_and_array_as_uint8
 
 ##############################################################
@@ -39,7 +40,7 @@ def test_invalid_neighbors_single_label():
 
         # Simulate the global variable json_path being set in the module
         cls_avg_invalid_neighbors.gt_neighbor_json_path = (
-            script_dir / "valid_neighbors_ta36.json"
+            script_dir / GT_NEIGHBOR_JSON_FILENAME
         )
         cls_avg_invalid_neighbors.pred_neighbor_json_path = f.name
 
@@ -191,100 +192,96 @@ def test_invalid_neighbors_all_classes_detection_label8910():
     }
 
 
-# def test_invalid_neighbors_all_classes_detection_label34373839():
-#     """
-#     re-use test cases from test_detection_sideroad_labels_ThresholdIoU_CT()
-#     4 planes of label-34, 37, 38, 39 CT
+def test_invalid_neighbors_all_classes_detection_label34373839():
+    """
+    re-use test cases from test_detection_sideroad_labels_ThresholdIoU_CT()
+    4 planes of label-34, 37, 38, 39 CT
 
-#     --> invalid_neighbors_single_label() for label-34
-#     gt_neighbors = []
-#     pred_neighbors = [37]
-#     Elements only in pred: {37}
-#     num_invalid_neighbors = 1
+    --> invalid_neighbors_single_label() for label-34
+    gt_neighbors = [6,36]
+    pred_neighbors = [37]
+    Elements only in pred: {37}
+    num_invalid_neighbors = 1
 
-#     --> invalid_neighbors_single_label() for label-37
-#     gt_neighbors = [21, 22, 35, 38, 39]
-#     pred_neighbors = [34, 38]
-#     Elements only in pred: {34}
-#     num_invalid_neighbors = 1
+    --> invalid_neighbors_single_label() for label-37
+    gt_neighbors = [38,39,40,41,42]
+    pred_neighbors = [34, 38]
+    Elements only in pred: {34}
+    num_invalid_neighbors = 1
 
-#     --> invalid_neighbors_single_label() for label-38
-#     gt_neighbors = [2, 5, 21, 25, 35, 37]
-#     pred_neighbors = [37, 39]
-#     Elements only in pred: {39}
-#     num_invalid_neighbors = 1
+    --> invalid_neighbors_single_label() for label-38
+    gt_neighbors = [21,22,37,44]
+    pred_neighbors = [37, 39]
+    Elements only in pred: {39}
+    num_invalid_neighbors = 1
 
-#     --> invalid_neighbors_single_label() for label-39
-#     gt_neighbors = [3, 7, 22, 26, 35, 37]
-#     pred_neighbors = [38]
-#     Elements only in pred: {38}
-#     num_invalid_neighbors = 1
-#     """
+    --> invalid_neighbors_single_label() for label-39
+    gt_neighbors = [21,37,40,41]
+    pred_neighbors = [38]
+    Elements only in pred: {38}
+    num_invalid_neighbors = 1
+    """
 
-#     # NOTE: gt image is not used!
-#     gt_path = TESTDIR_3D / "detection_label8910_gt_squareL4_CT.nii.gz"
-#     pred_path = TESTDIR_3D / "detection_label8910_pred_squareL4_CT.nii.gz"
+    # NOTE: gt image is not used!
+    gt_path = TESTDIR_3D / "detection_label8910_gt_squareL4_CT.nii.gz"
+    pred_path = TESTDIR_3D / "detection_label8910_pred_squareL4_CT.nii.gz"
 
-#     gt_img, _ = load_image_and_array_as_uint8(gt_path)
-#     pred_img, _ = load_image_and_array_as_uint8(pred_path)
+    gt_img, _ = load_image_and_array_as_uint8(gt_path)
+    pred_img, _ = load_image_and_array_as_uint8(pred_path)
 
-#     invalid_neighbors_dict = invalid_neighbors_all_classes(gt=gt_img, pred=pred_img)
+    invalid_neighbors_dict = invalid_neighbors_all_classes(gt=gt_img, pred=pred_img)
 
-#     assert invalid_neighbors_dict == {
-#         "34": {"label": "L-OA", "NbErr": 1},
-#         "37": {"label": "ICVs", "NbErr": 1},
-#         "38": {"label": "R-BVR", "NbErr": 1},
-#         "39": {"label": "L-BVR", "NbErr": 1},
-#         "ClsAvgNbErr": {"label": "ClsAvgNbErr", "NbErr": 1.0},
-#     }
+    assert invalid_neighbors_dict == {
+        "34": {"label": "L-OA", "NbErr": 1},
+        "37": {"label": "VoG", "NbErr": 1},
+        "38": {"label": "StS", "NbErr": 1},
+        "39": {"label": "R-ICV", "NbErr": 1},
+        "ClsAvgNbErr": {"label": "ClsAvgNbErr", "NbErr": 1.0},
+    }
 
 
-# def test_invalid_neighbors_all_classes_detection_label33344142():
-#     """
-#     re-use test cases from test_detection_sideroad_labels_ThresholdIoU_MR()
-#     4 planes of label-33, 34, 41, 42 MR
+def test_invalid_neighbors_all_classes_detection_label33344142():
+    """
+    re-use test cases from test_detection_sideroad_labels_ThresholdIoU_MR()
+    4 planes of label-33, 34, 41, 42 MR
 
-#     --> invalid_neighbors_single_label() for label-33
-#     gt_neighbors = [4]
-#     pred_neighbors = [34]
-#     Elements only in pred: {34}
-#     num_invalid_neighbors = 1
+    --> invalid_neighbors_single_label() for label-33
+    pred_neighbors = [34]
+    Elements only in pred: {34}
+    num_invalid_neighbors = 1
 
-#     --> invalid_neighbors_single_label() for label-34
-#     gt_neighbors = [6]
-#     pred_neighbors = [33, 41]
-#     Elements only in pred: {33, 41}
-#     num_invalid_neighbors = 2
+    --> invalid_neighbors_single_label() for label-34
+    pred_neighbors = [33, 41]
+    Elements only in pred: {33, 41}
+    num_invalid_neighbors = 2
 
-#     --> invalid_neighbors_single_label() for label-41
-#     gt_neighbors = [35, 39]
-#     pred_neighbors = [34, 42]
-#     Elements only in pred: {34, 42}
-#     num_invalid_neighbors = 2
+    --> invalid_neighbors_single_label() for label-41
+    pred_neighbors = [34, 42]
+    Elements only in pred: {34, 42}
+    num_invalid_neighbors = 2
 
-#     --> invalid_neighbors_single_label() for label-42
-#     gt_neighbors = [36, 40]
-#     pred_neighbors = [41]
-#     Elements only in pred: {41}
-#     num_invalid_neighbors = 1
-#     """
+    --> invalid_neighbors_single_label() for label-42
+    pred_neighbors = [41]
+    Elements only in pred: {41}
+    num_invalid_neighbors = 1
+    """
 
-#     # NOTE: gt image is not used!
-#     gt_path = TESTDIR_3D / "detection_label8910_gt_squareL4_MR.nii.gz"
-#     pred_path = TESTDIR_3D / "detection_label8910_pred_squareL4_MR.nii.gz"
+    # NOTE: gt image is not used!
+    gt_path = TESTDIR_3D / "detection_label8910_gt_squareL4_MR.nii.gz"
+    pred_path = TESTDIR_3D / "detection_label8910_pred_squareL4_MR.nii.gz"
 
-#     gt_img, _ = load_image_and_array_as_uint8(gt_path)
-#     pred_img, _ = load_image_and_array_as_uint8(pred_path)
+    gt_img, _ = load_image_and_array_as_uint8(gt_path)
+    pred_img, _ = load_image_and_array_as_uint8(pred_path)
 
-#     invalid_neighbors_dict = invalid_neighbors_all_classes(gt=gt_img, pred=pred_img)
+    invalid_neighbors_dict = invalid_neighbors_all_classes(gt=gt_img, pred=pred_img)
 
-#     assert invalid_neighbors_dict == {
-#         "33": {"label": "R-OA", "NbErr": 1},
-#         "34": {"label": "L-OA", "NbErr": 2},
-#         "41": {"label": "R-MMA", "NbErr": 2},
-#         "42": {"label": "L-MMA", "NbErr": 1},
-#         "ClsAvgNbErr": {"label": "ClsAvgNbErr", "NbErr": 1.5},
-#     }
+    assert invalid_neighbors_dict == {
+        "33": {"label": "R-OA", "NbErr": 1},
+        "34": {"label": "L-OA", "NbErr": 2},
+        "41": {"label": "R-BVR", "NbErr": 2},
+        "42": {"label": "L-BVR", "NbErr": 1},
+        "ClsAvgNbErr": {"label": "ClsAvgNbErr", "NbErr": 1.5},
+    }
 
 
 def test_invalid_neighbors_all_classes_023LPS_ICA_PCA_flipped():

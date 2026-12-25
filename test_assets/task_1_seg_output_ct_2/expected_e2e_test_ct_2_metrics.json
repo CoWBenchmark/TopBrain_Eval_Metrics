@@ -493,6 +493,42 @@
         "precision": 0,
         "recall": 0
       },
+      "39": {
+        "f1_score": 0,
+        "label": "R-ICV",
+        "precision": 0,
+        "recall": 0
+      },
+      "40": {
+        "f1_score": 0,
+        "label": "L-ICV",
+        "precision": 0,
+        "recall": 0
+      },
+      "41": {
+        "f1_score": 0,
+        "label": "R-BVR",
+        "precision": 0,
+        "recall": 0
+      },
+      "42": {
+        "f1_score": 0,
+        "label": "L-BVR",
+        "precision": 0,
+        "recall": 0
+      },
+      "55": {
+        "f1_score": 0,
+        "label": "R-MMA",
+        "precision": 0,
+        "recall": 0
+      },
+      "56": {
+        "f1_score": 0,
+        "label": "L-MMA",
+        "precision": 0,
+        "recall": 0
+      },
       "8": {
         "f1_score": 1.0,
         "label": "R-Pcom",
@@ -506,16 +542,16 @@
         "recall": 0.0
       },
       "f1_score": {
-        "mean": 0.17777777777777776,
-        "std": 0.36243347622889094
+        "mean": 0.12698412698412698,
+        "std": 0.3166656721152381
       },
       "precision": {
-        "mean": 0.16666666666666666,
-        "std": 0.3496029493900505
+        "mean": 0.11904761904761904,
+        "std": 0.3049106779729928
       },
       "recall": {
-        "mean": 0.2,
-        "std": 0.4000000000000001
+        "mean": 0.14285714285714285,
+        "std": 0.34992710611188255
       }
     },
     "gt_fname": {
@@ -722,6 +758,30 @@
           "Detection": "TN",
           "label": "L-OA"
         },
+        "39": {
+          "Detection": "TN",
+          "label": "R-ICV"
+        },
+        "40": {
+          "Detection": "TN",
+          "label": "L-ICV"
+        },
+        "41": {
+          "Detection": "TN",
+          "label": "R-BVR"
+        },
+        "42": {
+          "Detection": "TN",
+          "label": "L-BVR"
+        },
+        "55": {
+          "Detection": "TN",
+          "label": "R-MMA"
+        },
+        "56": {
+          "Detection": "TN",
+          "label": "L-MMA"
+        },
         "8": {
           "Detection": "TP",
           "label": "R-Pcom"
@@ -783,6 +843,30 @@
         "34": {
           "Detection": "TN",
           "label": "L-OA"
+        },
+        "39": {
+          "Detection": "TN",
+          "label": "R-ICV"
+        },
+        "40": {
+          "Detection": "TN",
+          "label": "L-ICV"
+        },
+        "41": {
+          "Detection": "TN",
+          "label": "R-BVR"
+        },
+        "42": {
+          "Detection": "TN",
+          "label": "L-BVR"
+        },
+        "55": {
+          "Detection": "TN",
+          "label": "R-MMA"
+        },
+        "56": {
+          "Detection": "TN",
+          "label": "L-MMA"
         },
         "8": {
           "Detection": "TN",

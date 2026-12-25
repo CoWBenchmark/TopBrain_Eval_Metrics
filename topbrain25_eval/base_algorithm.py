@@ -123,7 +123,7 @@ class MySegmentationEvaluation(ClassificationEvaluation):
             "head-mr-angiography",
         )
 
-        # set slug for outer interface (for gc docker)
+        # set slug for output interface (for gc docker)
         self.slug_output = "extended-head-angio-segmentation"
 
         # set file_loader

@@ -187,7 +187,7 @@ def test_e2e_TopBrainEvaluation_Task_1_Seg():
         generated_metrics_json["aggregates"]["dect_avg"]["f1_score"]["mean"]
         == generated_metrics_json["aggregates"]["dect_avg"]["precision"]["mean"]
         == generated_metrics_json["aggregates"]["dect_avg"]["recall"]["mean"]
-        == 1 / 15  # only R-Pcom is non-zero = 1
+        == 1 / 21  # only R-Pcom is non-zero = 1
     )
     # new in v2, contami metrics
     assert (

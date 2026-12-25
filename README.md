@@ -132,30 +132,30 @@ Simply invoke the tests by `pytest .`:
 # simply run pytest
 $ pytest .
 
-collected 123 items                                                                                                                                        
+collected 128 items                                                                                                                                        
 
 topbrain25_eval/aggregate/test_aggregate_all_detection_dicts_Fig50ThresIoU.py ...                                                                    [  2%]
 topbrain25_eval/aggregate/test_aggregate_all_detection_dicts_Make6Dicts.py ...                                                                       [  4%]
 topbrain25_eval/aggregate/test_get_dect_avg_googleML.py .                                                                                            [  5%]
 topbrain25_eval/metrics/test_cls_avg_b0.py ...............                                                                                           [ 17%]
-topbrain25_eval/metrics/test_cls_avg_clDice.py ....                                                                                                  [ 21%]
+topbrain25_eval/metrics/test_cls_avg_clDice.py .....                                                                                                 [ 21%]
 topbrain25_eval/metrics/test_cls_avg_dice.py .............                                                                                           [ 31%]
-topbrain25_eval/metrics/test_cls_avg_hd95.py .............                                                                                           [ 42%]
-topbrain25_eval/metrics/test_cls_avg_invalid_neighbors.py .......                                                                                    [ 47%]
+topbrain25_eval/metrics/test_cls_avg_hd95.py .............                                                                                           [ 41%]
+topbrain25_eval/metrics/test_cls_avg_invalid_neighbors.py .........                                                                                  [ 48%]
 topbrain25_eval/metrics/test_contamination_ratio_and_num_src_11x7x1case.py .....                                                                     [ 52%]
 topbrain25_eval/metrics/test_contamination_ratio_and_num_src_8x4x1case.py .........                                                                  [ 59%]
-topbrain25_eval/metrics/test_contamination_ratio_and_num_src_generic.py .......                                                                      [ 65%]
-topbrain25_eval/metrics/test_detection_sideroad_labels.py ..........                                                                                 [ 73%]
-topbrain25_eval/metrics/test_generate_cls_avg_dict.py ..........                                                                                     [ 81%]
-topbrain25_eval/metrics/test_valid_neighbors.py .                                                                                                    [ 82%]
-topbrain25_eval/test_constants.py ..                                                                                                                 [ 83%]
-topbrain25_eval/test_evaluation_task_1_seg.py ..                                                                                                     [ 85%]
-topbrain25_eval/test_evaluation_task_1_seg_2.py .                                                                                                    [ 86%]
-topbrain25_eval/test_score_case_task_1_seg.py .                                                                                                      [ 86%]
+topbrain25_eval/metrics/test_contamination_ratio_and_num_src_generic.py .......                                                                      [ 64%]
+topbrain25_eval/metrics/test_detection_sideroad_labels.py ..........                                                                                 [ 72%]
+topbrain25_eval/metrics/test_generate_cls_avg_dict.py ..........                                                                                     [ 80%]
+topbrain25_eval/metrics/test_valid_neighbors.py .                                                                                                    [ 81%]
+topbrain25_eval/test_constants.py ..                                                                                                                 [ 82%]
+topbrain25_eval/test_evaluation_task_1_seg.py ..                                                                                                     [ 84%]
+topbrain25_eval/test_evaluation_task_1_seg_2.py ..                                                                                                   [ 85%]
+topbrain25_eval/test_score_case_task_1_seg.py ..                                                                                                     [ 87%]
 topbrain25_eval/utils/test_get_neighbor_per_mask.py .........                                                                                        [ 94%]
 topbrain25_eval/utils/test_log_timestamp.py .                                                                                                        [ 95%]
 topbrain25_eval/utils/test_results_equal.py ..                                                                                                       [ 96%]
 topbrain25_eval/utils/test_utils_mask.py ....                                                                                                        [100%]
 
-=================================================================== 123 passed in 4.30s ====================================================================
+=================================================================== 128 passed in 4.60s ====================================================================
 ```

@@ -1,50 +1,27 @@
+import json
 from enum import Enum
+from pathlib import Path
 
 # TopAneu-36-vessel class for Sep 2026 TA36 submissions
+# TopBrain-56-vessel class for Dec 2026 TB56 submissions
+# obtain from the original labels.json file directly
+tb56_labels_path = Path(__file__).parent / "labels_topbrain_v2_TB56.json"
+with open(tb56_labels_path) as f:
+    tb56_labels = json.load(f)["labels"]
+
 MUL_CLASS_LABEL_MAP = {
-    "0": "Background",
-    "1": "BA",
-    "2": "R-P1P2",
-    "3": "L-P1P2",
-    "4": "R-ICA-C6-C7",  # new in TA36
-    "5": "R-M1",
-    "6": "L-ICA-C6-C7",  # new in TA36
-    "7": "L-M1",
-    "8": "R-Pcom",
-    "9": "L-Pcom",
-    "10": "Acom",
-    "11": "R-A1A2",
-    "12": "L-A1A2",
-    "13": "R-A3",
-    "14": "L-A3",
-    "15": "3rd-A2",
-    "16": "3rd-A3",
-    "17": "R-M2",
-    "18": "R-M3",
-    "19": "L-M2",
-    "20": "L-M3",
-    "21": "R-P3P4",
-    "22": "L-P3P4",
-    "23": "R-VA",
-    "24": "L-VA",
-    "25": "R-SCA",
-    "26": "L-SCA",
-    "27": "R-AICA",
-    "28": "L-AICA",
-    "29": "R-PICA",
-    "30": "L-PICA",
-    "31": "R-AChA",
-    "32": "L-AChA",
-    "33": "R-OA",
-    "34": "L-OA",
-    "35": "R-ICA-C1-C5",  # new in TA36
-    "36": "L-ICA-C1-C5",  # new in TA36
+    str(number): "Background" if name == "background" else name
+    for name, number in tb56_labels.items()
 }
+
 
 BIN_CLASS_LABEL_MAP = {
     "0": "Background",
     "1": "MergedBin",
 }
+
+# filename of json for gt valid neighbors
+GT_NEIGHBOR_JSON_FILENAME = "valid_neighbors_tb56.json"
 
 # NOTE: in case of missing values (FP or FN), set the HD95
 # to be roughly the maximum distance of human head = 290 mm
@@ -54,7 +31,7 @@ HD95_UPPER_BOUND = 290
 # Acom, Pcoms, 3rd-A2, 3rd-A3, PICA, AICA, SCA, OA, AChA
 # MMA (MR only)
 # BVR, ICV (CT only)
-SIDEROAD_COMPONENT_LABELS = (
+SIDEROAD_COMPONENT_LABELS_COMMON = (
     8,  # R-Pcom
     9,  # L-Pcom
     10,  # Acom
@@ -71,8 +48,11 @@ SIDEROAD_COMPONENT_LABELS = (
     33,  # R-OA
     34,  # L-OA
 )
+# same as 2025 v1 sideroad with ICVs split into R-/L-ICV
 # SIDEROAD_COMPONENT_LABELS_CT = SIDEROAD_COMPONENT_LABELS_COMMON + (37, 38, 39)
 # SIDEROAD_COMPONENT_LABELS_MR = SIDEROAD_COMPONENT_LABELS_COMMON + (41, 42)
+SIDEROAD_COMPONENT_LABELS = SIDEROAD_COMPONENT_LABELS_COMMON + (39, 40, 41, 42, 55, 56)
+
 
 # IoU threshold for detection of "side road" components
 # a lenient threshold is set to tolerate more detections

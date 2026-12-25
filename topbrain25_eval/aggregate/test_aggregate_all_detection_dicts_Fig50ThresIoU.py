@@ -14,6 +14,7 @@ from topbrain25_eval.constants import (
 # from test_detection_sideroad_labels_ThresholdIoU()
 
 Fig50_small_multiclass_common = {
+    # label 8 and 9, nothing in GT and Pred, thus TN
     "8": {"label": "R-Pcom", "Detection": "TN"},
     "9": {"label": "L-Pcom", "Detection": "TN"},
     "10": {"label": "Acom", "Detection": "TP"},
@@ -30,6 +31,12 @@ Fig50_small_multiclass_common = {
     "32": {"label": "L-AChA", "Detection": "TN"},
     "33": {"label": "R-OA", "Detection": "TN"},
     "34": {"label": "L-OA", "Detection": "TN"},
+    "39": {"label": "R-ICV", "Detection": "TN"},
+    "40": {"label": "L-ICV", "Detection": "TN"},
+    "41": {"label": "R-BVR", "Detection": "TN"},
+    "42": {"label": "L-BVR", "Detection": "TN"},
+    "55": {"label": "R-MMA", "Detection": "TN"},
+    "56": {"label": "L-MMA", "Detection": "TN"},
 }
 ThresholdIoU_common = {
     # label-8 IoU = 0.25 -> TP
@@ -52,6 +59,12 @@ ThresholdIoU_common = {
     "32": {"label": "L-AChA", "Detection": "TN"},
     "33": {"label": "R-OA", "Detection": "TN"},
     "34": {"label": "L-OA", "Detection": "TN"},
+    "39": {"label": "R-ICV", "Detection": "TN"},
+    "40": {"label": "L-ICV", "Detection": "TN"},
+    "41": {"label": "R-BVR", "Detection": "TN"},
+    "42": {"label": "L-BVR", "Detection": "TN"},
+    "55": {"label": "R-MMA", "Detection": "TN"},
+    "56": {"label": "L-MMA", "Detection": "TN"},
 }
 
 # Create a Pandas Series with List of dictionaries
@@ -80,6 +93,12 @@ expected_detection_counts = {
     "32": {"label": "L-AChA", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
     "33": {"label": "R-OA", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
     "34": {"label": "L-OA", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "39": {"label": "R-ICV", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "40": {"label": "L-ICV", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "41": {"label": "R-BVR", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "42": {"label": "L-BVR", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "55": {"label": "R-MMA", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
+    "56": {"label": "L-MMA", "TP": 0, "TN": 2, "FP": 0, "FN": 0},
 }
 
 expected_aggre_detect_result = {
@@ -103,12 +122,18 @@ expected_aggre_detect_result = {
     "32": {"label": "L-AChA", "precision": 0, "recall": 0, "f1_score": 0},
     "33": {"label": "R-OA", "precision": 0, "recall": 0, "f1_score": 0},
     "34": {"label": "L-OA", "precision": 0, "recall": 0, "f1_score": 0},
-    # "37": {"label": "ICVs", "precision": 0, "recall": 0, "f1_score": 0},
-    # "38": {"label": "R-BVR", "precision": 0, "recall": 0, "f1_score": 0},
-    # "39": {"label": "L-BVR", "precision": 0, "recall": 0, "f1_score": 0},
-    "precision": {"mean": 0.1388888888888889 * 18 / 15, "std": 0.3496029493900505},
-    "recall": {"mean": 0.16666666666666666 * 18 / 15, "std": 0.4000000000000001},
-    "f1_score": {"mean": 0.14814814814814814 * 18 / 15, "std": 0.36243347622889094},
+    "39": {"label": "R-ICV", "precision": 0, "recall": 0, "f1_score": 0},
+    "40": {"label": "L-ICV", "precision": 0, "recall": 0, "f1_score": 0},
+    "41": {"label": "R-BVR", "precision": 0, "recall": 0, "f1_score": 0},
+    "42": {"label": "L-BVR", "precision": 0, "recall": 0, "f1_score": 0},
+    "55": {"label": "R-MMA", "precision": 0, "recall": 0, "f1_score": 0},
+    "56": {"label": "L-MMA", "precision": 0, "recall": 0, "f1_score": 0},
+    # L = [1, 1, 0.5] + [0]*18
+    "precision": {"mean": 0.1388888888888889 * 18 / 21, "std": 0.3049106779729928},
+    # L = [1, 1, 1] + [0]*18
+    "recall": {"mean": 0.16666666666666666 * 18 / 21, "std": 0.34992710611188255},
+    # L = [1, 1, 2/3] + [0]*18
+    "f1_score": {"mean": 0.14814814814814814 * 18 / 21, "std": 0.3166656721152381},
 }
 
 

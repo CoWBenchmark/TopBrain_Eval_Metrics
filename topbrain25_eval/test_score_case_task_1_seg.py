@@ -128,9 +128,12 @@ def test_score_case_task_1_seg_ct():
             "32": {"label": "L-AChA", "Detection": "TN"},
             "33": {"label": "R-OA", "Detection": "TN"},
             "34": {"label": "L-OA", "Detection": "TN"},
-            # "37": {"label": "ICVs", "Detection": "TN"},
-            # "38": {"label": "R-BVR", "Detection": "TN"},
-            # "39": {"label": "L-BVR", "Detection": "TN"},
+            "39": {"label": "R-ICV", "Detection": "TN"},
+            "40": {"label": "L-ICV", "Detection": "TN"},
+            "41": {"label": "R-BVR", "Detection": "TN"},
+            "42": {"label": "L-BVR", "Detection": "TN"},
+            "55": {"label": "R-MMA", "Detection": "TN"},
+            "56": {"label": "L-MMA", "Detection": "TN"},
         },
         "NUS": 2022,
         # new contamination metrics
@@ -145,77 +148,87 @@ def test_score_case_task_1_seg_ct():
     assert results_equal(test_dict, expected_dict)
 
 
-# def test_score_case_task_1_seg_mr():
-#     """
-#     re-use from test_clDice_all_classes()
-#     """
-#     test_dict = {"UZH": "best in CH!"}
+def test_score_case_task_1_seg_mr():
+    """
+    re-use from test_clDice_all_classes()
+    """
+    test_dict = {"UZH": "best in CH!"}
 
-#     gt = sitk.ReadImage(
-#         TESTDIR / "seg_metrics/3D/shape_5x6x4_multiclass_clDice_gt.nii.gz"
-#     )
-#     pred = sitk.ReadImage(
-#         TESTDIR / "seg_metrics/3D/shape_5x6x4_multiclass_clDice_pred1.nii.gz"
-#     )
+    gt = sitk.ReadImage(
+        TESTDIR / "seg_metrics/3D/shape_5x6x4_multiclass_clDice_gt.nii.gz"
+    )
+    pred = sitk.ReadImage(
+        TESTDIR / "seg_metrics/3D/shape_5x6x4_multiclass_clDice_pred1.nii.gz"
+    )
 
-#     # should only mutate test_dict
-#     score_case_task_1_seg(track=TRACK.MR, gt=gt, pred=pred, metrics_dict=test_dict)
+    # should only mutate test_dict
+    score_case_task_1_seg(gt=gt, pred=pred, metrics_dict=test_dict)
 
-#     # test_dict object still can be mutated
-#     test_dict["Marrakesh"] = "2024"
+    # test_dict object still can be mutated
+    test_dict["Marrakesh"] = "2024"
 
-#     print("test_dict =", test_dict)
+    print("test_dict =", test_dict)
 
-#     # thus the original parts of the dict are kept
-#     assert test_dict == {
-#         "UZH": "best in CH!",
-#         "Dice_L-STA": 0.9333333333333333,
-#         "Dice_R-MaxA": 0.5263157894736842,
-#         "Dice_L-MaxA": 0.6,
-#         "Dice_ClsAvgDice": 0.6865497076023392,
-#         "Dice_MergedBin": 0.6666666666666666,
-#         "clDice_L-STA": 0.8571428571428571,
-#         "clDice_R-MaxA": 0.8571428571428571,
-#         "clDice_L-MaxA": 1.0,
-#         "clDice_ClsAvgclDice": 0.9047619047619048,
-#         "clDice_MergedBin": 0.8333333333333333,
-#         "B0err_L-STA": 0,
-#         "B0err_R-MaxA": 0,
-#         "B0err_L-MaxA": 0,
-#         "B0err_ClsAvgB0err": 0.0,
-#         "B0err_MergedBin": 0,
-#         "HD_L-STA": 1.0,
-#         "HD95_L-STA": 0.6499999999999995,
-#         "HD_R-MaxA": 3.0,
-#         "HD95_R-MaxA": 3.0,
-#         "HD_L-MaxA": 1.0,
-#         "HD95_L-MaxA": 1.0,
-#         "HD95_ClsAvgHD95": 1.5499999999999998,
-#         "HD_ClsAvgHD": 1.6666666666666667,
-#         "HD_MergedBin": 1.4142135381698608,
-#         "HD95_MergedBin": 1.1035533845424652,
-#         "NbErr_L-STA": 1,
-#         "NbErr_R-MaxA": 2,
-#         "NbErr_L-MaxA": 1,
-#         "NbErr_ClsAvgNbErr": 1.3333333333333333,
-#         "all_detection_dicts": {
-#             "8": {"label": "R-Pcom", "Detection": "TN"},
-#             "9": {"label": "L-Pcom", "Detection": "TN"},
-#             "10": {"label": "Acom", "Detection": "TN"},
-#             "15": {"label": "3rd-A2", "Detection": "TN"},
-#             "16": {"label": "3rd-A3", "Detection": "TN"},
-#             "25": {"label": "R-SCA", "Detection": "TN"},
-#             "26": {"label": "L-SCA", "Detection": "TN"},
-#             "27": {"label": "R-AICA", "Detection": "TN"},
-#             "28": {"label": "L-AICA", "Detection": "TN"},
-#             "29": {"label": "R-PICA", "Detection": "TN"},
-#             "30": {"label": "L-PICA", "Detection": "TN"},
-#             "31": {"label": "R-AChA", "Detection": "TN"},
-#             "32": {"label": "L-AChA", "Detection": "TN"},
-#             "33": {"label": "R-OA", "Detection": "TN"},
-#             "34": {"label": "L-OA", "Detection": "TN"},
-#             "41": {"label": "R-MMA", "Detection": "TN"},
-#             "42": {"label": "L-MMA", "Detection": "TN"},
-#         },
-#         "Marrakesh": "2024",
-#     }
+    # thus the original parts of the dict are kept
+    assert test_dict == {
+        "UZH": "best in CH!",
+        "Dice_StS": 0.9333333333333333,
+        "Dice_R-ICV": 0.5263157894736842,
+        "Dice_L-ICV": 0.6,
+        "Dice_ClsAvgDice": 0.6865497076023392,
+        "Dice_MergedBin": 0.6666666666666666,
+        "clDice_StS": 0.8571428571428571,
+        "clDice_R-ICV": 0.8571428571428571,
+        "clDice_L-ICV": 1.0,
+        "clDice_ClsAvgclDice": 0.9047619047619048,
+        "clDice_MergedBin": 0.8333333333333333,
+        "B0err_StS": 0,
+        "B0err_R-ICV": 0,
+        "B0err_L-ICV": 0,
+        "B0err_ClsAvgB0err": 0.0,
+        "B0err_MergedBin": 0,
+        "HD_StS": 1.0,
+        "HD95_StS": 0.6499999999999995,
+        "HD_R-ICV": 3.0,
+        "HD95_R-ICV": 3.0,
+        "HD_L-ICV": 1.0,
+        "HD95_L-ICV": 1.0,
+        "HD95_ClsAvgHD95": 1.5499999999999998,
+        "HD_ClsAvgHD": 1.6666666666666667,
+        "HD_MergedBin": 1.4142135381698608,
+        "HD95_MergedBin": 1.1035533845424652,
+        "NbErr_StS": 1,
+        "NbErr_R-ICV": 1,
+        "NbErr_L-ICV": 0,
+        "NbErr_ClsAvgNbErr": 2 / 3,
+        "all_detection_dicts": {
+            "8": {"label": "R-Pcom", "Detection": "TN"},
+            "9": {"label": "L-Pcom", "Detection": "TN"},
+            "10": {"label": "Acom", "Detection": "TN"},
+            "15": {"label": "3rd-A2", "Detection": "TN"},
+            "16": {"label": "3rd-A3", "Detection": "TN"},
+            "25": {"label": "R-SCA", "Detection": "TN"},
+            "26": {"label": "L-SCA", "Detection": "TN"},
+            "27": {"label": "R-AICA", "Detection": "TN"},
+            "28": {"label": "L-AICA", "Detection": "TN"},
+            "29": {"label": "R-PICA", "Detection": "TN"},
+            "30": {"label": "L-PICA", "Detection": "TN"},
+            "31": {"label": "R-AChA", "Detection": "TN"},
+            "32": {"label": "L-AChA", "Detection": "TN"},
+            "33": {"label": "R-OA", "Detection": "TN"},
+            "34": {"label": "L-OA", "Detection": "TN"},
+            "39": {"label": "R-ICV", "Detection": "TP"},
+            "40": {"label": "L-ICV", "Detection": "TP"},
+            "41": {"label": "R-BVR", "Detection": "TN"},
+            "42": {"label": "L-BVR", "Detection": "TN"},
+            "55": {"label": "R-MMA", "Detection": "TN"},
+            "56": {"label": "L-MMA", "Detection": "TN"},
+        },
+        "FGC_ratio_after_thresh": 0.0,
+        "FGC_sources_after_thresh": 0.0,
+        "UnderSeg_ratio_after_thresh": 0.0,
+        "UnderSeg_prevalence_after_thresh": 0.0,
+        "BGC_voxels": 0,
+        "BGC_sources": 0,
+        "Marrakesh": "2024",
+    }

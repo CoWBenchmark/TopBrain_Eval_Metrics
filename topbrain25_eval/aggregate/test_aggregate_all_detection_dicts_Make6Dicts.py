@@ -12,23 +12,7 @@ from topbrain25_eval.constants import (
 
 
 def make_dict(detection, overrides=None):
-    labels = {
-        "8": "R-Pcom",
-        "9": "L-Pcom",
-        "10": "Acom",
-        "15": "3rd-A2",
-        "16": "3rd-A3",
-        "25": "R-SCA",
-        "26": "L-SCA",
-        "27": "R-AICA",
-        "28": "L-AICA",
-        "29": "R-PICA",
-        "30": "L-PICA",
-        "31": "R-AChA",
-        "32": "L-AChA",
-        "33": "R-OA",
-        "34": "L-OA",
-    }
+    labels = {str(i): MUL_CLASS_LABEL_MAP[str(i)] for i in SIDEROAD_COMPONENT_LABELS}
     if overrides is None:
         overrides = {}
     return {
@@ -75,6 +59,12 @@ expected_detection_counts = {
     "32": {"label": "L-AChA", **common_count},
     "33": {"label": "R-OA", **common_count},
     "34": {"label": "L-OA", "TP": 3, "FP": 1, "TN": 0, "FN": 2},
+    "39": {"label": "R-ICV", **common_count},
+    "40": {"label": "L-ICV", **common_count},
+    "41": {"label": "R-BVR", **common_count},
+    "42": {"label": "L-BVR", **common_count},
+    "55": {"label": "R-MMA", **common_count},
+    "56": {"label": "L-MMA", **common_count},
 }
 
 commom_aggre = {"precision": 2 / 3, "recall": 0.5, "f1_score": 4 / 7}
@@ -94,10 +84,19 @@ expected_aggre_detect_result = {
     "32": {"label": "L-AChA", **commom_aggre},
     "33": {"label": "R-OA", **commom_aggre},
     "34": {"label": "L-OA", "precision": 0.75, "recall": 0.6, "f1_score": 2 / 3},
+    "39": {"label": "R-ICV", **commom_aggre},
+    "40": {"label": "L-ICV", **commom_aggre},
+    "41": {"label": "R-BVR", **commom_aggre},
+    "42": {"label": "L-BVR", **commom_aggre},
+    "55": {"label": "R-MMA", **commom_aggre},
+    "56": {"label": "L-MMA", **commom_aggre},
     # mean and std
-    "precision": {"mean": 2 / 3, "std": 0.05270462766947299},
-    "recall": {"mean": 0.5122222222222221, "std": 0.08084431006036111},
-    "f1_score": {"mean": 0.5782539682539681, "std": 0.0681405480661356},
+    # L = [0.75, 0.5, 0.75] + [2/3]*18
+    "precision": {"mean": 2 / 3, "std": 0.0445435403187374},
+    # L = [0.75, 1/3, 0.6]  + [0.5]*18
+    "recall": {"mean": 0.5087301587301587, "std": 0.06854864406885457},
+    # L = [0.75, 0.4, 2/3]  + [4/7]*18
+    "f1_score": {"mean": 0.5763038548752834, "std": 0.05767175954372777},
 }
 
 

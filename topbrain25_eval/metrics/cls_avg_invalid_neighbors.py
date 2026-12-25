@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 import SimpleITK as sitk
+from topbrain25_eval.constants import GT_NEIGHBOR_JSON_FILENAME
 from topbrain25_eval.for_gc_docker import is_docker
 from topbrain25_eval.metrics.generate_cls_avg_dict import generate_cls_avg_dict
 from topbrain25_eval.utils.get_neighbor_per_mask import get_neighbor_per_mask
@@ -95,8 +96,7 @@ def invalid_neighbors_all_classes(*, gt: sitk.Image, pred: sitk.Image) -> dict:
 
     # read gt valid neighbor json path
     global gt_neighbor_json_path
-    gt_neighbor_json_filename = "valid_neighbors_ta36.json"
-    gt_neighbor_json_path = (script_dir / gt_neighbor_json_filename).absolute()
+    gt_neighbor_json_path = (script_dir / GT_NEIGHBOR_JSON_FILENAME).absolute()
 
     try:
         invalid_neighbors_dict = generate_cls_avg_dict(
