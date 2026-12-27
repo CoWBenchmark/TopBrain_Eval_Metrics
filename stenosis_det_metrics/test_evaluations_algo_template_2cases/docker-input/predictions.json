@@ -1,0 +1,86 @@
+[
+    {
+        "pk": "e2e6044d-ae05-4bd7-9370-5fb985a09d57",
+        "inputs": [
+            {
+                "socket": {
+                    "slug": "head-mr-angiography",
+                    "relative_path": "images/head-mr-angio",
+                    "is_image_kind": true,
+                    "is_panimg_kind": true,
+                    "is_dicom_image_kind": false,
+                    "is_json_kind": false,
+                    "is_file_kind": false,
+                    "is_json_file_kind": false
+                },
+                "file": null,
+                "image": {
+                    "name": "expected_output_dummy_mra_0000.mha"
+                },
+                "value": null
+            }
+        ],
+        "outputs": [
+            {
+                "socket": {
+                    "slug": "head-vessel-stenosis-detection",
+                    "relative_path": "head-vessel-stenosis-detection.json",
+                    "is_image_kind": false,
+                    "is_panimg_kind": false,
+                    "is_dicom_image_kind": false,
+                    "is_json_kind": true,
+                    "is_file_kind": false,
+                    "is_json_file_kind": true
+                },
+                "file": "https://grand-challenge.org/media/some-link/head-vessel-stenosis-detection.json",
+                "image": null,
+                "value": null
+            }
+        ],
+        "status": "Succeeded",
+        "started_at": "2023-11-29T10:31:25.691799Z",
+        "completed_at": "2023-11-29T10:31:50.691799Z"
+    },
+    {
+        "pk": "c58fa388-85c9-475a-a6fb-8d0e13ac96a1",
+        "inputs": [
+            {
+                "socket": {
+                    "slug": "head-ct-angiography",
+                    "relative_path": "images/head-ct-angio",
+                    "is_image_kind": true,
+                    "is_panimg_kind": true,
+                    "is_dicom_image_kind": false,
+                    "is_json_kind": false,
+                    "is_file_kind": false,
+                    "is_json_file_kind": false
+                },
+                "file": null,
+                "image": {
+                    "name": "expected_output_dummy_cta_0000.mha"
+                },
+                "value": null
+            }
+        ],
+        "outputs": [
+            {
+                "socket": {
+                    "slug": "head-vessel-stenosis-detection",
+                    "relative_path": "head-vessel-stenosis-detection.json",
+                    "is_image_kind": false,
+                    "is_panimg_kind": false,
+                    "is_dicom_image_kind": false,
+                    "is_json_kind": true,
+                    "is_file_kind": false,
+                    "is_json_file_kind": true
+                },
+                "file": "https://grand-challenge.org/media/some-link/head-vessel-stenosis-detection.json",
+                "image": null,
+                "value": null
+            }
+        ],
+        "status": "Succeeded",
+        "started_at": "2023-11-29T10:31:25.691799Z",
+        "completed_at": "2023-11-29T10:31:50.691799Z"
+    }
+]

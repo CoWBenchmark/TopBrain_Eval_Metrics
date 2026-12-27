@@ -1,0 +1,24 @@
+{
+    "stenoses": [
+        {
+            "location": [301, 322, 12],
+            "vessel": "L-VA",
+            "grade": "occlusion"
+        },
+        {
+            "location": [298, 315, 25],
+            "vessel": "L-VA",
+            "d_normal": 2.6,
+            "d_stenosis": 0.5,
+            "grade": "severe"
+        },
+        {
+            "location": [140, 200, 120],
+            "vessel": "R-M2",
+            "d_normal": 1.8,
+            "d_stenosis": 0.8,
+            "grade": "moderate"
+        }
+    ],
+    "missing": ["L-OA", "R-OA"]
+}

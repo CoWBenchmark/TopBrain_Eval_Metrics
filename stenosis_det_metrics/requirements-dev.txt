@@ -1,0 +1,7 @@
+# For running the tests: python -m pytest
+-r requirements.txt
+pytest
+# FastAPI's TestClient, for the /invoke test
+httpx2
+# Only to cross-check the balanced accuracy and the confusion matrix
+scikit-learn
