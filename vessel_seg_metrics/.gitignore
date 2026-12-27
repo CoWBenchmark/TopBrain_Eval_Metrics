@@ -164,4 +164,4 @@ cython_debug/
 
 ###############################
 # the json generated during metrics/cls_avg_invalid_neighbors.py
-pred_neighbors.json
+pred_neighbors_*.json

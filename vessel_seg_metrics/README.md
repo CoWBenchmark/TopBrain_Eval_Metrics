@@ -1,16 +1,16 @@
 # TopBrain 🔝🧠 Evaluation Metrics
 
-This repo contains the package to compute the evaluation metrics for the [**TopBrain 2025**](https://topbrain2025.grand-challenge.org) and [**2026 challenge**](https://topbrain2026.grand-challenge.org) on grand-challnge (GC).
+This folder contains the package to compute the evaluation metrics for the [**TopBrain 2025**](https://topbrain2025.grand-challenge.org) and [**2026 challenge**](https://topbrain2026.grand-challenge.org) on grand-challnge (GC).
 
 ## `topbrain25_eval` package
 
-At the root folder, there is a [`pyproject.toml`](./pyproject.toml) config file that can set up the evaluation project folder
+In this folder (`vessel_seg_metrics/`), there is a [`pyproject.toml`](./pyproject.toml) config file that can set up the evaluation project folder
 as a local pip module called **`topbrain25_eval`** for running the evaluations in your python project.
 
 To setup and install `topbrain25_eval` package:
 
 ```sh
-# from topbrain25_eval root
+# from the repo root, cd vessel_seg_metrics to be in this folder 
 bash ./setup.sh
 
 # activate the env with topbrain_eval installed
