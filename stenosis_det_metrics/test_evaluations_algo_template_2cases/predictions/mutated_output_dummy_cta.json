@@ -1,0 +1,7 @@
+{
+    "stenoses": [
+        {"vessel": "L-A1A2","grade": "severe"},
+        {"vessel": "R-OA","grade": "moderate"}
+    ],
+    "missing": ["L-ICA-C6-C7", "L-M1", "L-M2",     "L-ICA-C1-C5", "R-TS"]
+}

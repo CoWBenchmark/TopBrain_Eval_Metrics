@@ -1,0 +1,19 @@
+{
+    "stenoses": [
+        {
+            "location": [256, 300, 70],
+            "vessel": "BA",
+            "d_normal": 2.5,
+            "d_stenosis": 0.6,
+            "grade": "severe"
+        },
+        {
+            "location": [330, 240, 40],
+            "vessel": "L-ICA-C1-C5",
+            "d_normal": 4.2,
+            "d_stenosis": 2.0,
+            "grade": "moderate"
+        }
+    ],
+    "missing": []
+}

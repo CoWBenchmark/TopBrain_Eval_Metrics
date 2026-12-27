@@ -1,0 +1,519 @@
+{
+    "results": [
+        {
+            "case_id": "expected_output_dummy_cta",
+            "gt_filename": "expected_output_dummy_cta.json",
+            "modality": "CTA",
+            "n_vessels": 24,
+            "n_correct": 21,
+            "grades": {
+                "BA": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-P1P2": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-P1P2": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-ICA-C6-C7": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-M1": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-ICA-C6-C7": {
+                    "gt": "missing",
+                    "pred": "missing"
+                },
+                "L-M1": {
+                    "gt": "missing",
+                    "pred": "missing"
+                },
+                "R-A1A2": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-A1A2": {
+                    "gt": "occlusion",
+                    "pred": "severe"
+                },
+                "R-M2": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-M2": {
+                    "gt": "missing",
+                    "pred": "missing"
+                },
+                "R-VA": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-VA": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-OA": {
+                    "gt": "none",
+                    "pred": "moderate"
+                },
+                "L-OA": {
+                    "gt": "missing",
+                    "pred": "none"
+                },
+                "R-ICA-C1-C5": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-ICA-C1-C5": {
+                    "gt": "missing",
+                    "pred": "missing"
+                },
+                "VoG": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "StS": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "SSS": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-TS": {
+                    "gt": "missing",
+                    "pred": "missing"
+                },
+                "L-TS": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-SigS": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-SigS": {
+                    "gt": "none",
+                    "pred": "none"
+                }
+            }
+        },
+        {
+            "case_id": "expected_output_dummy_mra",
+            "gt_filename": "expected_output_dummy_mra.json",
+            "modality": "MRA",
+            "n_vessels": 17,
+            "n_correct": 13,
+            "grades": {
+                "BA": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-P1P2": {
+                    "gt": "severe",
+                    "pred": "severe"
+                },
+                "L-P1P2": {
+                    "gt": "occlusion",
+                    "pred": "occlusion"
+                },
+                "R-ICA-C6-C7": {
+                    "gt": "moderate",
+                    "pred": "moderate"
+                },
+                "R-M1": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-ICA-C6-C7": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-M1": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "R-A1A2": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-A1A2": {
+                    "gt": "none",
+                    "pred": "missing"
+                },
+                "R-M2": {
+                    "gt": "occlusion",
+                    "pred": "occlusion"
+                },
+                "L-M2": {
+                    "gt": "occlusion",
+                    "pred": "severe"
+                },
+                "R-VA": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-VA": {
+                    "gt": "moderate",
+                    "pred": "moderate"
+                },
+                "R-OA": {
+                    "gt": "none",
+                    "pred": "missing"
+                },
+                "L-OA": {
+                    "gt": "none",
+                    "pred": "severe"
+                },
+                "R-ICA-C1-C5": {
+                    "gt": "none",
+                    "pred": "none"
+                },
+                "L-ICA-C1-C5": {
+                    "gt": "none",
+                    "pred": "none"
+                }
+            }
+        }
+    ],
+    "aggregates": {
+        "balanced_accuracy": 0.8541666666666666,
+        "balanced_mae": 0.3541666666666667,
+        "n_vessels_used": 24,
+        "n_cases": 2,
+        "n_cases_cta": 1,
+        "n_cases_mra": 1,
+        "n_case_vessel_pairs": 41,
+        "per_vessel": {
+            "BA": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [2, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-P1P2": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 1, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-P1P2": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 1, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-ICA-C6-C7": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 1, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-M1": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [2, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-ICA-C6-C7": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 1]
+                ]
+            },
+            "L-M1": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 1]
+                ]
+            },
+            "R-A1A2": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [2, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-A1A2": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 0.0,
+                "balanced_mae": 2.5,
+                "rows_gt_cols_pred": [
+                    [0, 0, 0, 0, 1],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 1, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-M2": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 1, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-M2": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 0.5,
+                "balanced_mae": 0.5,
+                "rows_gt_cols_pred": [
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 1, 0, 0],
+                    [0, 0, 0, 0, 1]
+                ]
+            },
+            "R-VA": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [2, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-VA": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 1, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-OA": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 0.0,
+                "balanced_mae": 2.5,
+                "rows_gt_cols_pred": [
+                    [0, 1, 0, 0, 1],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-OA": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 0.0,
+                "balanced_mae": 3.0,
+                "rows_gt_cols_pred": [
+                    [0, 0, 1, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [1, 0, 0, 0, 0]
+                ]
+            },
+            "R-ICA-C1-C5": {
+                "n_cases": 2,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [2, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-ICA-C1-C5": {
+                "n_cases": 2,
+                "n_grades_used": 2,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 1]
+                ]
+            },
+            "VoG": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "StS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "SSS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-TS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 1]
+                ]
+            },
+            "L-TS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "R-SigS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            },
+            "L-SigS": {
+                "n_cases": 1,
+                "n_grades_used": 1,
+                "balanced_accuracy": 1.0,
+                "balanced_mae": 0.0,
+                "rows_gt_cols_pred": [
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]
+                ]
+            }
+        },
+        "confusion_matrix": {
+            "labels": ["none", "moderate", "severe", "occlusion", "missing"],
+            "rows_gt_cols_pred": [
+                [24, 1, 1, 0, 2],
+                [0, 2, 0, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 2, 2, 0],
+                [1, 0, 0, 0, 5]
+            ]
+        }
+    }
+}

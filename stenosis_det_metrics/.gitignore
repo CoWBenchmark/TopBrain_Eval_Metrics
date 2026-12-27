@@ -1,0 +1,9 @@
+# The hidden test-set ground truth: never commit it, nor the image and
+# ground_truth.tar.gz that do_save.sh writes
+ground_truth/stenosis/
+*.tar.gz
+
+# Written by local and Docker test runs
+test_evaluations*/output/metrics.json
+test_evaluations*/docker-output/
+test_evaluations*/.staging_*/

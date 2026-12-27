@@ -1,0 +1,29 @@
+{
+    "stenoses": [
+        {
+            "vessel": "L-P1P2",
+            "grade": "occlusion"
+        },
+        {
+            "vessel": "R-P1P2",
+            "grade": "severe"
+        },
+        {
+            "vessel": "L-VA",
+            "grade": "moderate"
+        },
+        {
+            "vessel": "R-M2",
+            "grade": "occlusion"
+        },
+        {
+            "vessel": "L-M2",
+            "grade": "occlusion"
+        },
+        {
+            "vessel": "R-ICA-C6-C7",
+            "grade": "moderate"
+        }
+    ],
+    "missing": []
+}

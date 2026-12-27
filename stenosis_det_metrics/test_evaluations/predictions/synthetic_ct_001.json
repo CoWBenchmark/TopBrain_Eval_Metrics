@@ -1,0 +1,30 @@
+{
+    "stenoses": [
+        {
+            "location": [200, 187, 96],
+            "vessel": "BA",
+            "grade": "moderate"
+        },
+        {
+            "location": [149, 171, 100],
+            "vessel": "R-P1P2",
+            "d_normal": 2.3,
+            "d_stenosis": 0.5,
+            "grade": "severe"
+        },
+        {
+            "location": [261, 191, 112],
+            "vessel": "L-M1",
+            "d_normal": 3.0,
+            "d_stenosis": 0.8,
+            "grade": "severe",
+            "confidence": 0.8
+        },
+        {
+            "location": [180, 300, 60],
+            "vessel": "L-TS",
+            "grade": "moderate"
+        }
+    ],
+    "missing": ["L-A1A2"]
+}
