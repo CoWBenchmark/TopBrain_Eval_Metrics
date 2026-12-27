@@ -1,6 +1,6 @@
-# TopBrain 🔝🧠 Evaluation Metrics
+# TopBrain Vessel Segmentation: Evaluations
 
-This folder contains the package to compute the evaluation metrics for the [**TopBrain 2025**](https://topbrain2025.grand-challenge.org) and [**2026 challenge**](https://topbrain2026.grand-challenge.org) on grand-challnge (GC).
+This folder contains the package to compute the evaluation metrics for the vessel segmentation task from [**TopBrain 2025**](https://topbrain2025.grand-challenge.org) and [**2026 challenge**](https://topbrain2026.grand-challenge.org) on grand-challnge (GC).
 
 ## `topbrain25_eval` package
 
